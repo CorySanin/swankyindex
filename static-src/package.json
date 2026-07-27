@@ -5,8 +5,8 @@
   "license": "AGPL-3.0",
   "type": "module",
   "scripts": {
-    "build": "tsc && npx build-shit && cp node_modules/@phosphor-icons/web/src/regular/Phosphor.* ${STYLEOUTDIR:-assets/css}/icons/",
-    "watch": "npx build-shit --watch"
+    "build": "tsc && build-shit && cp node_modules/@phosphor-icons/web/src/regular/Phosphor.* ${STYLEOUTDIR:-assets/css}/icons/",
+    "watch": "build-shit --watch"
   },
   "dependencies": {
     "@phosphor-icons/web": "^2.1.2"

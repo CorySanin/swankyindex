@@ -5,14 +5,17 @@ FROM --platform=$BUILDPLATFORM node:lts-alpine AS static
 
 WORKDIR /usr/src/static
 
-RUN apk add --no-cache libwebp libwebp-tools libavif-apps
-RUN --mount=target=/usr/src/static/package.json,source=static-src/package.json --mount=target=/usr/src/static/package-lock.json,source=static-src/package-lock.json \
-    npm ci
+ENV CI=true
+RUN apk add --no-cache libwebp libwebp-tools libavif-apps pnpm
+RUN --mount=target=/usr/src/static/package.json,source=static-src/package.json \
+    --mount=target=/usr/src/static/pnpm-lock.yaml,source=static-src/pnpm-lock.yaml \
+    --mount=target=/usr/src/static/pnpm-workspace.yaml,source=static-src/pnpm-workspace.yaml \
+    pnpm install
 
 COPY --link --exclude=assets/ ./static-src/ .
 ENV STYLEOUTDIR=staging/static/css/
 ENV SCRIPTSOUTDIR=staging/static/js/
-RUN mkdir staging && npm run build
+RUN mkdir staging && pnpm run build
 
 WORKDIR /usr/src/static/staging
 
