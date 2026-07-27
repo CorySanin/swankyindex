@@ -15,5 +15,12 @@
   },
   "dependencies": {
     "@phosphor-icons/web": "^2.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.17.0",
+      "onFail": "download"
+    }
   }
 }
